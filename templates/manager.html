@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06222A">
+  <title>VoiceMate AI — Manager Live Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="manager-shell">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>Manager Live Handoff Console</h1>
+        <p class="subtitle">Accept escalated conversations, pause AI responses, and talk browser-to-browser.</p>
+      </div>
+      <div class="topbar-actions">
+        <label class="field-label" for="mgr-name-input">Manager:</label>
+        <input id="mgr-name-input" class="name-input" type="text" value="Manager" maxlength="60">
+        <a class="topbar-pill" href="/">Back to Customer App</a>
+      </div>
+    </header>
+
+    <div class="manager-grid">
+      <section class="card queue-card" aria-labelledby="mgr-queue-heading">
+        <div class="card-head">
+          <h2 id="mgr-queue-heading">Handoff Requests</h2>
+          <button class="ghost-mini-btn" id="mgr-refresh-btn" type="button">Refresh</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="Filter handoff requests">
+          <button class="seg-btn is-active" type="button" data-status="all">All</button>
+          <button class="seg-btn" type="button" data-status="pending">Pending</button>
+          <button class="seg-btn" type="button" data-status="accepted">Active</button>
+          <button class="seg-btn" type="button" data-status="resolved">Resolved</button>
+        </div>
+        <div class="kb-alert" id="mgr-alert" role="status" aria-live="polite" hidden></div>
+        <ul class="handoff-list" id="mgr-handoff-list"></ul>
+        <p class="kb-empty" id="mgr-empty" hidden>No handoff requests right now.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="mgr-toast" role="status" aria-live="assertive" hidden></div>
+  <script src="{{ url_for('static', filename='manager.js') }}"></script>
+</body>
+</html>

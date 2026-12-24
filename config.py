@@ -118,12 +118,55 @@ class Config:
     # ---------- Network ----------
     REQUEST_TIMEOUT = 60                 # seconds before we give up on an API call
 
-    # ---------- Audio upload rules ----------
+    # ---------- Audio & PDF upload rules ----------
     UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
-    MAX_CONTENT_LENGTH = 5 * 1024 * 1024   # 5 MB: Flask rejects bigger requests
+    MAX_AUDIO_BYTES = 5 * 1024 * 1024      # 5 MB limit for voice uploads
+    MAX_PDF_BYTES = 50 * 1024 * 1024       # 50 MB limit for company PDF uploads
+    MAX_CONTENT_LENGTH = MAX_PDF_BYTES     # Flask request limit covers PDF uploads
     ALLOWED_AUDIO_EXTENSIONS = {"wav", "mp3", "ogg", "flac", "aac", "m4a"}
+    ALLOWED_PDF_EXTENSIONS = {"pdf"}
     MAX_AUDIO_SECONDS = 30               # Gnani REST limit per request
     MIN_AUDIO_SECONDS = 0.3              # shorter clips are treated as empty
+
+    # ---------- Knowledge Base (RAG) & Persistent Storage ----------
+    KB_UPLOAD_FOLDER = os.path.join(BASE_DIR, "kb_uploads")
+    CHROMA_DIR = os.path.join(BASE_DIR, "chroma_db")
+    CHROMA_COLLECTION = os.getenv("CHROMA_COLLECTION", "company_knowledge_base")
+    EMBEDDING_MODEL = os.getenv(
+        "EMBEDDING_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    )
+    RAG_CHUNK_SIZE = 700
+    RAG_CHUNK_OVERLAP = 120
+    RAG_TOP_K = 5
+    RAG_MAX_DISTANCE = 0.65
+    RAG_CONFIDENCE_THRESHOLD = float(os.getenv("RAG_CONFIDENCE_THRESHOLD", "0.45"))
+
+    # ---------- PDF Extraction, OCR & Vision AI ----------
+    PDF_OCR_MIN_CHARS = int(os.getenv("PDF_OCR_MIN_CHARS", "100"))
+    PDF_RENDER_DPI = int(os.getenv("PDF_RENDER_DPI", "150"))
+    MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")
+    MISTRAL_OCR_URL = os.getenv("MISTRAL_OCR_URL", "https://api.mistral.ai/v1/ocr")
+    MISTRAL_OCR_MODEL = os.getenv("MISTRAL_OCR_MODEL", "mistral-ocr-latest")
+    MISTRAL_OCR_CONNECT_TIMEOUT = int(os.getenv("MISTRAL_OCR_CONNECT_TIMEOUT", "15"))
+    MISTRAL_OCR_TIMEOUT = int(os.getenv("MISTRAL_OCR_TIMEOUT", "120"))
+    MISTRAL_OCR_MAX_RETRIES = int(os.getenv("MISTRAL_OCR_MAX_RETRIES", "3"))
+    MISTRAL_OCR_RETRY_DELAY = float(os.getenv("MISTRAL_OCR_RETRY_DELAY", "2.0"))
+    MISTRAL_OCR_MAX_PDF_BYTES = int(os.getenv("MISTRAL_OCR_MAX_PDF_BYTES", "1500000"))
+    VISION_API_KEY = os.getenv("VISION_API_KEY") or os.getenv("GEMINI_API_KEY")
+    VISION_MODEL = os.getenv("VISION_MODEL", "gemini-2.5-flash")
+    VISION_TIMEOUT = int(os.getenv("VISION_TIMEOUT", "60"))
+    VISION_MAX_RETRIES = int(os.getenv("VISION_MAX_RETRIES", "3"))
+    MAX_VISION_PAGES_PER_DOC = int(os.getenv("MAX_VISION_PAGES_PER_DOC", "40"))
+    WEB_CRAWL_MAX_PAGES = int(os.getenv("WEB_CRAWL_MAX_PAGES", "150"))
+    WEB_CRAWL_TIMEOUT = int(os.getenv("WEB_CRAWL_TIMEOUT", "15"))
+    WEB_CRAWL_MAX_VISION_IMAGES = int(os.getenv("WEB_CRAWL_MAX_VISION_IMAGES", "6"))
+
+    # ---------- Meta WhatsApp Cloud API (Test Number Integration) ----------
+    WHATSAPP_ACCESS_TOKEN = os.getenv("WHATSAPP_ACCESS_TOKEN")
+    WHATSAPP_PHONE_NUMBER_ID = os.getenv("WHATSAPP_PHONE_NUMBER_ID")
+    WHATSAPP_API_VERSION = os.getenv("WHATSAPP_API_VERSION", "v21.0")
+    WHATSAPP_TEST_SENDER = os.getenv("WHATSAPP_TEST_SENDER", "")
+    WHATSAPP_TIMEOUT = int(os.getenv("WHATSAPP_TIMEOUT", "20"))
 
     # ---------- Database ----------
     DATABASE_PATH = os.path.join(BASE_DIR, "voicemate.db")
@@ -136,7 +179,8 @@ class Config:
             "native": "English",
             "stt_code": "en-IN",
             "tts_code": "en-IN",
-            "tts_voice": "Kaveri",
+            "tts_voice": os.getenv("TTS_VOICE_EN", "Kaveri"),
+            "tts_speed": float(os.getenv("TTS_SPEED_EN", "0.91")),
             "llm_name": "English",
         },
         "hi": {
@@ -144,7 +188,8 @@ class Config:
             "native": "हिन्दी",
             "stt_code": "hi-IN",
             "tts_code": "hi-IN",
-            "tts_voice": "Nalini",
+            "tts_voice": os.getenv("TTS_VOICE_HI", "Nalini"),
+            "tts_speed": float(os.getenv("TTS_SPEED_HI", "1.0")),
             "llm_name": "Hindi",
         },
         "gu": {
@@ -152,7 +197,8 @@ class Config:
             "native": "ગુજરાતી",
             "stt_code": "gu-IN",
             "tts_code": "gu-IN",
-            "tts_voice": "Falak",
+            "tts_voice": os.getenv("TTS_VOICE_GU", "Falak"),
+            "tts_speed": float(os.getenv("TTS_SPEED_GU", "1.14")),
             "llm_name": "Gujarati",
         },
     }
@@ -175,3 +221,9 @@ def validate_config():
 def get_language(lang_key):
     """Return the settings for a language, or None if it is unsupported."""
     return Config.LANGUAGES.get(lang_key)
+
+
+def get_tts_voice(lang_key):
+    """Return the configured TTS voice name for a language key."""
+    info = Config.LANGUAGES.get(lang_key) or Config.LANGUAGES.get(Config.DEFAULT_LANGUAGE) or {}
+    return info.get("tts_voice", "Kaveri")

@@ -36,6 +36,8 @@ __pycache__/
 # Keep the uploads folder in the repository, but not what is inside it
 uploads/*
 !uploads/.gitkeep
+kb_uploads/
+chroma_db/
 
 # ---------- Debug and test output ----------
 debug_output.txt

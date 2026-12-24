@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06222A">
   <title>VoiceMate AI</title>
 
-  <!-- Inter for English; Noto fonts make Hindi and Gujarati look right on every device -->
+  <!-- Plus Jakarta Sans for headings, Inter for crisp body text.
+       Noto fonts make Hindi and Gujarati look right on every device. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -29,12 +31,21 @@
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
     <symbol id="i-speaker" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z"/><path d="M3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/><path d="M21 17v1a3 3 0 0 1-3 3h-4"/></symbol>
   </svg>
 
   <div class="app">
 
-    <!-- ============ Sidebar: logo, new chat, history ============ -->
-    <aside class="sidebar" id="sidebar" aria-label="Conversation history">
+    <!-- ============ Sidebar: brand, new chat, navigation ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <div class="brand">
         <span class="brand-logo"><svg class="icon" width="24" height="24"><use href="#i-wave"/></svg></span>
         <div>
@@ -48,18 +59,29 @@
         New conversation
       </button>
 
-      <h2 class="side-heading">History</h2>
-      <nav class="history" aria-label="Past conversations">
-        <ul class="history-list" id="history-list"></ul>
-        <p class="history-empty" id="history-empty">Your conversations will appear here.</p>
+      <nav class="side-nav" aria-label="Views">
+        <button class="side-nav-btn is-active" id="nav-home-btn" type="button" data-view="home" aria-current="page">
+          <svg class="icon" width="19" height="19"><use href="#i-home"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="side-nav-btn" id="nav-history-btn" type="button" data-view="history">
+          <svg class="icon" width="19" height="19"><use href="#i-clock"/></svg>
+          <span>History</span>
+          <span class="side-nav-count" id="history-count-badge" hidden>0</span>
+        </button>
+        <button class="side-nav-btn" id="nav-manager-btn" type="button" data-view="manager">
+          <svg class="icon" width="19" height="19"><use href="#i-headset"/></svg>
+          <span>Manager Dashboard</span>
+          <span class="side-nav-count is-alert" id="manager-count-badge" hidden>0</span>
+        </button>
       </nav>
 
       <div class="powered">
         <h2 class="side-heading">Powered by</h2>
         <dl>
-          <dt>Speech to text</dt><dd>Gnani Prisma</dd>
-          <dt>Text to speech</dt><dd>Gnani Timbre</dd>
-          <dt>Answers</dt><dd>Sarvam AI</dd>
+          <div><dt>Speech to text</dt><dd>Gnani Prisma</dd></div>
+          <div><dt>Text to speech</dt><dd>Gnani Timbre</dd></div>
+          <div><dt>Answers</dt><dd>Sarvam AI</dd></div>
         </dl>
       </div>
     </aside>
@@ -69,131 +91,201 @@
     <main class="main">
 
       <header class="topbar">
-        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open history" aria-controls="sidebar" aria-expanded="false">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
           <svg class="icon" width="22" height="22"><use href="#i-menu"/></svg>
         </button>
-        <div>
-          <h1>AI Voice Assistant</h1>
-          <p class="subtitle">Ask by voice or by typing, in English, Hindi or Gujarati.</p>
+        <div class="topbar-title">
+          <h1 id="page-title">AI Voice Assistant</h1>
+          <p class="subtitle" id="page-subtitle">Ask by voice or by typing, in English, Hindi or Gujarati.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="topbar-pill" id="open-kb-btn" type="button">
+            <svg class="icon" width="17" height="17"><use href="#i-book"/></svg>
+            <span>Knowledge Base</span>
+            <span class="pill-count" id="kb-count-badge" hidden>0</span>
+          </button>
+          <button class="topbar-pill" id="open-settings-btn" type="button">
+            <svg class="icon" width="17" height="17"><use href="#i-sliders"/></svg>
+            <span>Agent Settings</span>
+          </button>
         </div>
       </header>
 
-      <div class="grid">
+      <!-- ================= HOME ================= -->
+      <section id="home-view" class="view-section">
+        <div class="grid">
 
-        <!-- Left column: microphone, audio player and recent voice sessions -->
-        <div class="col">
+          <!-- Left column: the voice stage and audio player -->
+          <div class="col">
 
-          <section class="card voice-card" aria-labelledby="voice-title">
+            <section class="card voice-card" aria-labelledby="voice-title">
+              <div class="card-head">
+                <h2 id="voice-title">Live voice</h2>
+                <span class="status-pill" id="status-pill" data-state="ready">
+                  <span class="dot"></span><span id="status-text">Ready</span>
+                </span>
+              </div>
+
+              <div class="wave-stage">
+                <canvas id="waveform" aria-hidden="true"></canvas>
+                <button class="mic-btn" id="mic-btn" type="button" aria-pressed="false" aria-label="Start recording">
+                  <svg class="icon" id="mic-icon" width="36" height="36"><use href="#i-mic"/></svg>
+                </button>
+              </div>
+
+              <p class="mic-hint" id="mic-hint">Tap the microphone and ask your question.</p>
+              <p class="rec-timer" id="rec-timer" hidden>0:00 of 0:30</p>
+
+              <div class="call-controls">
+                <button class="call-btn call-btn-start" id="start-call-btn" type="button">
+                  <svg class="icon" width="18" height="18"><use href="#i-phone"/></svg>
+                  <span>Start Call</span>
+                </button>
+                <button class="call-btn call-btn-end" id="end-call-btn" type="button" hidden>
+                  <svg class="icon" width="18" height="18"><use href="#i-stop"/></svg>
+                  <span>End Call</span>
+                </button>
+                <span class="call-timer" id="call-timer" hidden>0:00</span>
+              </div>
+
+              <div class="stats">
+                <div class="stat">
+                  <span class="stat-icon stat-purple"><svg class="icon" width="20" height="20"><use href="#i-chat"/></svg></span>
+                  <div><div class="stat-num" id="stat-conversations">0</div><div class="stat-label">Conversations</div></div>
+                </div>
+                <div class="stat">
+                  <span class="stat-icon stat-teal"><svg class="icon" width="20" height="20"><use href="#i-help"/></svg></span>
+                  <div><div class="stat-num" id="stat-questions">0</div><div class="stat-label">Questions asked</div></div>
+                </div>
+                <div class="stat">
+                  <span class="stat-icon stat-blue"><svg class="icon" width="20" height="20"><use href="#i-mic"/></svg></span>
+                  <div><div class="stat-num" id="stat-voice">0</div><div class="stat-label">Voice questions</div></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card player-card" aria-labelledby="player-heading">
+              <div class="card-head">
+                <h2 id="player-heading">Voice response</h2>
+                <button class="ghost-mini-btn" id="play-conv-btn" type="button" hidden>
+                  <svg class="icon" width="14" height="14"><use href="#i-play"/></svg>
+                  <span>Play conversation</span>
+                </button>
+              </div>
+              <div class="player">
+                <button class="round-btn" id="player-toggle" type="button" aria-label="Play">
+                  <svg class="icon icon-fill" id="player-icon" width="20" height="20"><use href="#i-play"/></svg>
+                </button>
+                <div class="player-body">
+                  <div class="player-title" id="player-title">Welcome greeting — press play to listen.</div>
+                  <input class="player-seek" id="player-seek" type="range" min="0" max="100" value="0" step="0.1" disabled aria-label="Seek audio">
+                </div>
+                <span class="player-time" id="player-time">0:00</span>
+              </div>
+              <audio id="player" preload="auto"></audio>
+            </section>
+
+          </div>
+
+          <!-- Right column: transcript and chat -->
+          <div class="col">
+
+            <section class="card chat-card" aria-labelledby="chat-heading">
+              <div class="card-head">
+                <h2 id="chat-heading">Conversation</h2>
+                <div class="chat-head-actions">
+                  <label class="switch-inline" for="voice-toggle" title="Speak answers aloud using Gnani Timbre">
+                    <span class="switch-inline-label">Speak aloud</span>
+                    <span class="switch">
+                      <input type="checkbox" id="voice-toggle" checked>
+                      <span class="slider"></span>
+                    </span>
+                  </label>
+                  <button class="ghost-mini-btn" id="download-transcript-btn" type="button" hidden>
+                    <svg class="icon" width="14" height="14"><use href="#i-download"/></svg>
+                    <span>Transcript</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="call-summary-banner" id="call-summary-banner" hidden></div>
+              <div class="handoff-status-banner" id="handoff-status-banner" hidden></div>
+              <audio id="handoff-remote-audio" autoplay playsinline hidden></audio>
+
+              <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+                <div class="msg msg-ai" id="welcome">
+                  <span class="avatar"><svg class="icon" width="20" height="20"><use href="#i-wave"/></svg></span>
+                  <div class="bubble"><p>Hello! I’m VoiceMate AI. Start a call, tap the microphone, or type a question in English, Hindi, or Gujarati.</p></div>
+                </div>
+              </div>
+
+              <form class="chat-form" id="chat-form" autocomplete="off">
+                <label class="sr-only" for="text-input">Type your question</label>
+                <input id="text-input" type="text" maxlength="1000" placeholder="Type your question…">
+                <button class="send-btn" id="send-btn" type="submit" aria-label="Send question">
+                  <svg class="icon" width="20" height="20"><use href="#i-send"/></svg>
+                </button>
+              </form>
+            </section>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HISTORY: Saved recordings ================= -->
+      <section id="history-view" class="view-section" hidden>
+
+        <div class="tabs" role="tablist" aria-label="History sections">
+          <button class="tab is-active" type="button" role="tab" id="tab-recordings" data-history-tab="recordings" aria-selected="true" aria-controls="panel-recordings">
+            <svg class="icon" width="18" height="18"><use href="#i-mic"/></svg>
+            <span>Saved recordings</span>
+            <span class="tab-count" id="tab-count-recordings">0</span>
+          </button>
+        </div>
+
+        <!-- Unified Saved recordings (all text & speech conversations) -->
+        <section class="card panel sessions-card" id="panel-recordings" role="tabpanel" aria-labelledby="tab-recordings">
+          <div class="card-head">
+            <div>
+              <h2 id="sessions-heading" class="sr-only">Saved recordings</h2>
+              <p class="panel-sub">Replay or reopen any saved text or voice conversation.</p>
+            </div>
+            <div class="history-filter-group" role="group" aria-label="Filter saved recordings">
+              <button class="history-filter-btn is-active" type="button" data-filter="all">All</button>
+              <button class="history-filter-btn" type="button" data-filter="call">Voice Calls</button>
+              <button class="history-filter-btn" type="button" data-filter="chat">Chats</button>
+            </div>
+          </div>
+          <ul class="sessions-list" id="sessions-list"></ul>
+          <p class="sessions-empty" id="sessions-empty">Your saved conversations will appear here.</p>
+          <p class="sessions-note">All text and voice conversations are saved here until you delete them.</p>
+        </section>
+      </section>
+
+      <!-- ================= MANAGER DASHBOARD ================= -->
+      <section id="manager-view" class="view-section" hidden>
+        <div class="manager-grid">
+          <section class="card queue-card" aria-labelledby="dash-queue-heading">
             <div class="card-head">
-              <h2 id="voice-title">Live voice</h2>
-              <span class="status-pill" id="status-pill" data-state="ready">
-                <span class="dot"></span><span id="status-text">Ready</span>
-              </span>
+              <h2 id="dash-queue-heading">Manager Handoff Queue</h2>
+              <button class="ghost-mini-btn" id="dash-refresh-btn" type="button">Refresh</button>
             </div>
-
-            <div class="wave-stage">
-              <canvas id="waveform" aria-hidden="true"></canvas>
-              <button class="mic-btn" id="mic-btn" type="button" aria-pressed="false" aria-label="Start recording">
-                <svg class="icon" id="mic-icon" width="34" height="34"><use href="#i-mic"/></svg>
-              </button>
+            <div class="field field-spaced">
+              <span>Manager Name</span>
+              <input id="dash-name-input" type="text" value="Manager" maxlength="60" placeholder="Enter your name">
             </div>
-
-            <p class="mic-hint" id="mic-hint">Tap the microphone and ask your question.</p>
-            <p class="rec-timer" id="rec-timer" hidden>0:00 of 0:30</p>
-
-            <div class="stats">
-              <div class="stat">
-                <span class="stat-icon stat-purple"><svg class="icon" width="22" height="22"><use href="#i-chat"/></svg></span>
-                <div><div class="stat-num" id="stat-conversations">0</div><div class="stat-label">Conversations</div></div>
-              </div>
-              <div class="stat">
-                <span class="stat-icon stat-teal"><svg class="icon" width="22" height="22"><use href="#i-help"/></svg></span>
-                <div><div class="stat-num" id="stat-questions">0</div><div class="stat-label">Questions asked</div></div>
-              </div>
-              <div class="stat">
-                <span class="stat-icon stat-blue"><svg class="icon" width="22" height="22"><use href="#i-mic"/></svg></span>
-                <div><div class="stat-num" id="stat-voice">0</div><div class="stat-label">Voice questions</div></div>
-              </div>
+            <div class="seg-group" role="group" aria-label="Filter handoff requests">
+              <button class="seg-btn is-active" type="button" data-status="all">All</button>
+              <button class="seg-btn" type="button" data-status="pending">Pending</button>
+              <button class="seg-btn" type="button" data-status="accepted">Active</button>
+              <button class="seg-btn" type="button" data-status="resolved">Resolved</button>
             </div>
+            <div class="kb-alert" id="dash-alert" role="status" aria-live="polite" hidden></div>
+            <ul class="handoff-list" id="dash-handoff-list"></ul>
+            <p class="kb-empty" id="dash-empty" hidden>No handoff requests right now.</p>
           </section>
-
-          <section class="card player-card" aria-labelledby="player-heading">
-            <div class="card-head"><h2 id="player-heading">Voice response</h2></div>
-            <div class="player">
-              <button class="round-btn" id="player-toggle" type="button" aria-label="Play" disabled>
-                <svg class="icon icon-fill" id="player-icon" width="20" height="20"><use href="#i-play"/></svg>
-              </button>
-              <div class="player-body">
-                <div class="player-title" id="player-title">Turn on spoken answers, or tap Listen on any answer.</div>
-                <input class="player-seek" id="player-seek" type="range" min="0" max="100" value="0" step="0.1" disabled aria-label="Seek audio">
-              </div>
-              <span class="player-time" id="player-time">0:00</span>
-            </div>
-            <audio id="player" preload="auto"></audio>
-          </section>
-
-          <section class="card sessions-card" aria-labelledby="sessions-heading">
-            <div class="card-head"><h2 id="sessions-heading">Recent voice sessions</h2></div>
-            <ul class="sessions-list" id="sessions-list"></ul>
-            <p class="sessions-empty" id="sessions-empty">Your voice questions will appear here.</p>
-            <p class="sessions-note">Recordings are kept until you delete their conversation. Only your latest 20 are saved.</p>
-          </section>
-
         </div>
-
-        <!-- Right column: language, settings, chat -->
-        <div class="col">
-
-          <section class="card" aria-labelledby="lang-heading">
-            <div class="card-head"><h2 id="lang-heading">Language</h2></div>
-            <div class="lang-list" id="lang-list" role="radiogroup" aria-label="Choose a language">
-              <button class="lang-card is-active" type="button" role="radio" aria-checked="true" data-lang="en">
-                <span class="lang-badge">EN</span>
-                <span class="lang-names"><strong>English</strong><small>Indian English</small></span>
-              </button>
-              <button class="lang-card" type="button" role="radio" aria-checked="false" data-lang="hi">
-                <span class="lang-badge">हि</span>
-                <span class="lang-names"><strong>हिन्दी</strong><small>Hindi</small></span>
-              </button>
-              <button class="lang-card" type="button" role="radio" aria-checked="false" data-lang="gu">
-                <span class="lang-badge">ગુ</span>
-                <span class="lang-names"><strong>ગુજરાતી</strong><small>Gujarati</small></span>
-              </button>
-            </div>
-
-            <label class="switch-row" for="voice-toggle">
-              <span class="switch-text">
-                <strong>Speak answers aloud</strong>
-                <small>Uses Gnani Timbre to read each answer.</small>
-              </span>
-              <span class="switch">
-                <input type="checkbox" id="voice-toggle" checked>
-                <span class="slider"></span>
-              </span>
-            </label>
-          </section>
-
-          <section class="card chat-card" aria-labelledby="chat-heading">
-            <div class="card-head"><h2 id="chat-heading">Conversation</h2></div>
-
-            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
-              <div class="msg msg-ai" id="welcome">
-                <span class="avatar"><svg class="icon" width="20" height="20"><use href="#i-wave"/></svg></span>
-                <div class="bubble"><p>Hello! I’m VoiceMate AI. Pick a language, tap the microphone, or type a question below.</p></div>
-              </div>
-            </div>
-
-            <form class="chat-form" id="chat-form" autocomplete="off">
-              <label class="sr-only" for="text-input">Type your question</label>
-              <input id="text-input" type="text" maxlength="1000" placeholder="Type your question…">
-              <button class="send-btn" id="send-btn" type="submit" aria-label="Send question">
-                <svg class="icon" width="20" height="20"><use href="#i-send"/></svg>
-              </button>
-            </form>
-          </section>
-
-        </div>
-      </div>
+      </section>
 
       <p class="disclaimer">Answers are written by AI and can contain mistakes. Check important facts.</p>
     </main>
@@ -202,6 +294,182 @@
   <!-- Error messages appear here -->
   <div class="toast" id="toast" role="alert" hidden></div>
 
+  <!-- Knowledge Base Modal -->
+  <div class="modal-backdrop" id="kb-modal" role="dialog" aria-modal="true" aria-labelledby="kb-modal-title" hidden>
+    <div class="card modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="kb-modal-title">Company Knowledge Base</h2>
+          <p class="modal-sub" id="kb-summary-text">Upload company PDFs or crawl a website URL for grounded RAG voice answers.</p>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="kb-modal" aria-label="Close Knowledge Base">
+          <svg class="icon" width="18" height="18"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="kb-capabilities" id="kb-capabilities"></div>
+
+      <form class="kb-upload-bar" id="kb-upload-form">
+        <input class="sr-only" id="kb-file-input" type="file" accept=".pdf,application/pdf">
+        <label class="kb-file-label" for="kb-file-input" id="kb-file-label">Choose a PDF file (max 50 MB)</label>
+        <button class="modal-primary-btn" id="kb-upload-btn" type="submit">
+          <svg class="icon" width="16" height="16"><use href="#i-upload"/></svg>
+          <span>Upload PDF</span>
+        </button>
+      </form>
+
+      <form class="kb-url-bar" id="kb-url-form" autocomplete="off">
+        <label class="sr-only" for="kb-url-input">Website URL</label>
+        <input id="kb-url-input" type="url" inputmode="url" placeholder="Enter website URL (e.g. https://example.com)" required>
+        <button class="modal-primary-btn" id="kb-crawl-btn" type="submit">
+          <svg class="icon" width="16" height="16"><use href="#i-upload"/></svg>
+          <span>Crawl Website</span>
+        </button>
+      </form>
+
+      <div class="kb-alert" id="kb-alert" role="status" aria-live="polite" hidden></div>
+
+      <div class="kb-progress-box" id="kb-progress-box" hidden>
+        <div class="kb-progress-meta">
+          <span id="kb-progress-text">Uploading PDF…</span>
+          <span id="kb-progress-pct">0%</span>
+        </div>
+        <div class="kb-progress-track">
+          <div class="kb-progress-fill" id="kb-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <input class="sr-only" id="kb-replace-input" type="file" accept=".pdf,application/pdf">
+      <ul class="kb-doc-list" id="kb-doc-list"></ul>
+      <p class="kb-empty" id="kb-empty">No company PDFs or websites added yet. Upload a PDF or enter a website URL to enable company RAG answers.</p>
+    </div>
+  </div>
+
+  <!-- Agent Settings Modal -->
+  <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden>
+    <div class="card modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="settings-modal-title">Agent Settings</h2>
+          <p class="modal-sub">Global company configuration shared across all browser sessions.</p>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="settings-modal" aria-label="Close Agent Settings">
+          <svg class="icon" width="18" height="18"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <form class="settings-form" id="settings-form">
+        <div class="settings-grid">
+          <label class="field">
+            <span>Company Name</span>
+            <input id="cfg-company-name" type="text" maxlength="120" required>
+          </label>
+          <label class="field">
+            <span>Agent Name</span>
+            <input id="cfg-agent-name" type="text" maxlength="120" required>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Default Language</span>
+          <select id="cfg-default-language">
+            <option value="en">English (Indian English)</option>
+            <option value="hi">Hindi (हिन्दी)</option>
+            <option value="gu">Gujarati (ગુજરાતી)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Welcome Greeting <small>(supports {company_name} and {agent_name})</small></span>
+          <input id="cfg-welcome-message" type="text" maxlength="500" required>
+        </label>
+
+        <label class="field">
+          <span>Fallback Message <small>(used when company info is unavailable)</small></span>
+          <input id="cfg-fallback-message" type="text" maxlength="500" required>
+        </label>
+
+        <label class="field">
+          <span>System Prompt / Behavior Instructions</span>
+          <textarea id="cfg-system-prompt" rows="3" maxlength="2000"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button class="modal-ghost-btn" id="cfg-reset-btn" type="button">Reset Defaults</button>
+          <button class="modal-primary-btn" id="cfg-save-btn" type="submit">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer Details Modal (shown before Start Call) -->
+  <div class="modal-backdrop" id="customer-call-modal" role="dialog" aria-modal="true" aria-labelledby="customer-call-title" hidden>
+    <div class="card modal-card modal-card-sm">
+      <div class="modal-head">
+        <div>
+          <h2 id="customer-call-title">Start Voice Call</h2>
+          <p class="modal-sub">Enter your name and contact number before connecting the call.</p>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="customer-call-modal" aria-label="Close customer details">
+          <svg class="icon" width="18" height="18"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <form class="settings-form" id="customer-call-form" novalidate>
+        <label class="field">
+          <span>Customer Name</span>
+          <input id="cust-name-input" type="text" maxlength="100" placeholder="e.g. Aarav Patel" required>
+        </label>
+
+        <label class="field">
+          <span>Contact Number <small>(with country code, e.g. +919876543210)</small></span>
+          <input id="cust-whatsapp-input" type="tel" maxlength="20" placeholder="+919876543210" required>
+        </label>
+
+        <p class="form-error" id="cust-form-error" hidden></p>
+
+        <div class="modal-actions">
+          <button class="modal-ghost-btn" type="button" data-close-modal="customer-call-modal">Cancel</button>
+          <button class="modal-primary-btn" id="cust-start-btn" type="submit">
+            <svg class="icon" width="16" height="16"><use href="#i-phone"/></svg>
+            <span>Start Call</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- History Customer Details Modal -->
+  <div class="modal-backdrop" id="history-details-modal" role="dialog" aria-modal="true" aria-labelledby="history-details-title" hidden>
+    <div class="card modal-card modal-card-sm">
+      <div class="modal-head">
+        <div>
+          <h2 id="history-details-title">Customer Details</h2>
+          <p class="modal-sub" id="history-details-sub">Conversation contact information</p>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="history-details-modal" aria-label="Close customer details">
+          <svg class="icon" width="18" height="18"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="history-details-body" id="history-details-body">
+        <div class="history-detail-row">
+          <span>Customer Name</span>
+          <strong id="hist-detail-name">-</strong>
+        </div>
+        <div class="history-detail-row">
+          <span>Contact Number</span>
+          <strong id="hist-detail-phone">-</strong>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top:16px">
+        <button class="modal-primary-btn" type="button" data-close-modal="history-details-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='manager.js') }}" defer></script>
   <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+  <!-- UI-only helpers: history tabs, live counts, page titles. Touches no app features. -->
+  <script src="{{ url_for('static', filename='ui.js') }}" defer></script>
 </body>
 </html>

@@ -1,12 +1,19 @@
+import io
 import logging
 import struct
 import time
+import wave
 
 import requests
+from requests.adapters import HTTPAdapter
 
 from config import Config, get_language
 
 logger = logging.getLogger(__name__)
+
+_tts_session = requests.Session()
+_tts_session.mount("https://", HTTPAdapter(pool_connections=4, pool_maxsize=8))
+_tts_session.mount("http://", HTTPAdapter(pool_connections=4, pool_maxsize=8))
 
 # 16 kHz mono 16-bit WAV: this exact setting was tested in Phase 2 and works with Prisma too.
 AUDIO_CONFIG = {
@@ -55,6 +62,97 @@ def fix_wav_header(audio):
     )
 
 
+def _adjust_wav_speed(audio_bytes, speed):
+    """
+    Adjust speech playback speed (without altering pitch) using WSOLA overlap-add
+    on 16-bit mono PCM WAV audio so voices sound natural, clear, and well-paced.
+    """
+    if abs(speed - 1.0) < 0.01:
+        return audio_bytes
+    try:
+        import numpy as np
+    except ImportError:
+        return audio_bytes
+
+    try:
+        with wave.open(io.BytesIO(audio_bytes), "rb") as w:
+            channels = w.getnchannels()
+            width = w.getsampwidth()
+            rate = w.getframerate()
+            raw = w.readframes(w.getnframes())
+    except Exception:
+        return audio_bytes
+
+    if not raw or width != 2 or channels != 1 or rate < 8000:
+        return audio_bytes
+
+    x = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+    n = len(x)
+    win_len = max(256, int(round(0.040 * rate)))
+    if win_len % 4 != 0:
+        win_len += 4 - (win_len % 4)
+    if n < win_len * 2:
+        return audio_bytes
+
+    hs = win_len // 4
+    tol = hs
+    corr_len = win_len // 2
+    ha_f = hs * float(speed)
+    num_frames = max(1, int((n - win_len) / max(1e-3, ha_f)) + 1)
+
+    out_len = (num_frames - 1) * hs + win_len
+    out = np.zeros(out_len, dtype=np.float32)
+    norm = np.zeros(out_len, dtype=np.float32)
+    window = np.hanning(win_len).astype(np.float32)
+
+    out[:win_len] += x[:win_len] * window
+    norm[:win_len] += window
+    prev_xa = 0
+
+    for k in range(1, num_frames):
+        ys = k * hs
+        target_xa = int(round(k * ha_f))
+        if target_xa + win_len > n:
+            break
+
+        nat = prev_xa + hs
+        lo = max(0, target_xa - tol)
+        hi = min(n - win_len, target_xa + tol)
+        best_xa = target_xa
+
+        if hi > lo and nat + corr_len <= n:
+            ref = x[nat:nat + corr_len]
+            ref_e = float(np.dot(ref, ref))
+            if ref_e > 1e-6:
+                span = x[lo:hi + corr_len]
+                # Slide correlation across candidate windows without Python inner loops
+                shape = (hi - lo + 1, corr_len)
+                strides = (span.strides[0], span.strides[0])
+                cands = np.lib.stride_tricks.as_strided(span, shape=shape, strides=strides)
+                dots = cands @ ref
+                energies = np.einsum("ij,ij->i", cands, cands)
+                scores = dots / np.sqrt(np.maximum(energies * ref_e, 1e-12))
+                best_xa = lo + int(np.argmax(scores))
+
+        out[ys:ys + win_len] += x[best_xa:best_xa + win_len] * window
+        norm[ys:ys + win_len] += window
+        prev_xa = best_xa
+
+    valid = norm > 1e-6
+    out[valid] /= norm[valid]
+    # Trim any trailing zero padding beyond the last populated frame
+    last_nz = int(np.flatnonzero(valid)[-1]) + 1 if np.any(valid) else out_len
+    pcm_i16 = np.clip(np.round(out[:last_nz] * 32768.0), -32768, 32767).astype("<i2")
+
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as out_wav:
+        out_wav.setnchannels(1)
+        out_wav.setsampwidth(2)
+        out_wav.setframerate(rate)
+        out_wav.writeframes(pcm_i16.tobytes())
+    return buf.getvalue()
+
+
 def _extract_error_message(response):
     """Read an error message from Gnani's reply without assuming its exact shape."""
     try:
@@ -81,7 +179,7 @@ def _post_to_timbre(payload):
     last_error = None
     for attempt in (1, 2):
         try:
-            response = requests.post(
+            response = _tts_session.post(
                 Config.GNANI_TTS_URL,
                 headers=headers,
                 json=payload,
@@ -122,7 +220,7 @@ def _post_to_timbre(payload):
     raise last_error
 
 
-def synthesize_speech(text, lang_key):
+def synthesize_speech(text, lang_key, voice=None):
     """
     Turn text into speech.
     Returns: WAV audio as bytes.
@@ -145,17 +243,24 @@ def synthesize_speech(text, lang_key):
                 break
         text = cut
 
+    selected_voice = (voice or "").strip() or language["tts_voice"]
+    raw_speed = language.get("tts_speed", 1.0)
+    try:
+        speed = round(max(0.75, min(1.30, float(raw_speed))), 2)
+    except (TypeError, ValueError):
+        speed = 1.0
+
     payload = {
         "text": text,
-        "voice": language["tts_voice"],
+        "voice": selected_voice,
         "model": Config.TTS_MODEL,
         "language": language["tts_code"],
         "speed": 1.0,
         "audio_config": AUDIO_CONFIG,
     }
 
-    audio = _post_to_timbre(payload)
-    return fix_wav_header(audio)
+    audio = fix_wav_header(_post_to_timbre(payload))
+    return _adjust_wav_speed(audio, speed)
 
 
 # ---------- Manual test: python tts.py <language_key> ["your text"] ----------
